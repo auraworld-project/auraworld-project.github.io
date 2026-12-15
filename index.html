@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AuraWorld | An Agent Harness for Self-Evolving Code to World</title>
+<meta name="description" content="From a single image, AuraWorld builds an executable 3D world and learns to render its objects, actions and camera movements.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234d319e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="dot"></span>AuraWorld</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#demo">Demo</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#gallery">Results</a>
+    <a href="#method">Method</a>
+    <a href="#results">Metrics</a>
+    <a href="#comparison">Comparison</a>
+  </nav>
+
+</header>
+<main>
+<section class="hero" id="top">
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <h1 class="hero-title">AuraWorld</h1>
+    <p class="hero-subtitle">An Agent Harness for Self-Evolving Code&nbsp;to&nbsp;World</p>
+  <div class="authors">
+    <span>Yaqi Zhao<sup>1</sup></span>
+    <span>Zeyue Tian<sup>1,2</sup></span>
+    <span>Lin Wang<sup>2</sup></span>
+    <span>Mingzhe Zheng<sup>1</sup></span>
+    <span>Mengtian Li<sup>2</sup></span>
+    <span>Weijia Chen<sup>2</sup></span>
+    <span>Ziyu Wan<sup>2</sup></span>
+    <span>Qifeng Chen<sup>1</sup></span>
+    <span>Hongyu Liu<sup>1</sup></span>
+  </div>
+  <p class="org"><sup>1</sup>HKUST &emsp; <sup>2</sup>NoizAI</p>
+    <div class="resources">
+      <a role="link" aria-disabled="true" title="Link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>arXiv</a>
+      <a role="link" aria-disabled="true" title="Link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo" aria-labelledby="demo-title">
+  <div class="section-head">
+    <h2 id="demo-title">Demo Video</h2>
+    <p class="lede"><strong>TL;DR</strong> From a single image, AuraWorld’s coding agents build an executable 3D world. They check each generated video against the program’s preview and use the clips that pass review to train a renderer for that world.</p>
+  </div>
+  <video id="film" poster="media/title.webp" aria-label="AuraWorld demo video" controls playsinline preload="metadata" src="media/auraworld.mp4"></video>
+</section>
+<section class="section" id="abstract" aria-labelledby="abstract-title">
+  <div class="section-head"><h2 id="abstract-title">Abstract</h2></div>
+  <p>In code world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce <strong>AuraWorld</strong>, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, for each world, the agent optimizes a dedicated video renderer, drawing it ever closer to its own vision: the renderer adapts to the agent’s imagination, not the agent to the renderer, placing the agent at the center of world creation.</p>
+  <p>Starting from a single reference image, agents construct an executable world, plan and validate executable tasks, and review each rendered video for alignment with its proxy, repairing the generation conditions whenever a video falls short to improve subsequent attempts. The proxy–video pairs that pass review then train a lightweight adapter that turns the shared video backbone into this world’s dedicated renderer, and the evolved renderer in turn generates the next round’s data while diagnosed weaknesses steer new tasks. Over successive rounds, the renderer thus progressively realizes the world as the agent imagines it.</p>
+  <p>AuraWorld achieves the highest control fidelity and overall score among code world models, surpassing the strongest baseline by up to 6.77 and 5.14 points, respectively.</p>
+</section>
+<section class="section" id="gallery" aria-labelledby="gallery-title">
+  <div class="section-head">
+    <h2 id="gallery-title"><span>Results</span></h2>
+    <p class="lede">AuraWorld builds a 3D scene from one image. The program renders a rough preview of each action, called a proxy. A video model then renders the same action in detail.</p>
+  </div>
+  <div class="gallery-toolbar">
+    <div class="gallery-categories" role="group" aria-label="Results categories"></div>
+    <button class="gallery-play" id="gallery-play" type="button">Pause videos</button>
+  </div>
+  <p class="gallery-hint" id="gallery-hint">Drag the divider to compare the input proxy with AuraWorld at the same moment.</p>
+  <div class="gallery-grid" id="gallery-cases" aria-label="World exploration results"></div>
+  <p class="gallery-empty" id="gallery-empty" hidden>No examples available.</p>
+</section>
+
+<section class="section method" id="method">
+  <div class="section-head">
+    <h2><span>Method</span></h2>
+    <p class="lede">AuraWorld turns a single reference image into an executable world paired with a dedicated video renderer, placing the video model inside the agent’s feedback loop so the renderer adapts to the agent’s design.</p>
+  </div>
+  <figure class="paper-figure">
+    <img loading="lazy" src="figures/pipeline.jpg" alt="AuraWorld pipeline overview: collaborative proxy construction, review-guided video production, recursive renderer learning.">
+  </figure>
+  <div class="method-grid">
+    <article>
+      <div class="method-head"><span class="num">a</span><span class="method-stage">Proxy Construction</span></div>
+      <h3>Construct</h3>
+      <p>The Scene Builder turns a reference image into an executable world. The Planner defines tasks. The Proxy Builder implements and tests the controls, asking the Scene Builder to add any missing capabilities.</p>
+    </article>
+    <article>
+      <div class="method-head"><span class="num">b</span><span class="method-stage">Video Production</span></div>
+      <h3>Review &amp; Repair</h3>
+      <p>A Reviewer checks each candidate clip against its proxy and state trace. When a clip falls short, a Proposer repairs prompts and reference images for regeneration.</p>
+    </article>
+    <article>
+      <div class="method-head"><span class="num">c</span><span class="method-stage">Recursive Adaptation</span></div>
+      <h3>Adapt</h3>
+      <p>Accepted pairs train a world-specific LoRA adapter on a frozen backbone, with the proxy as the only visual input. Each new round starts from the selected adapter and targets tasks that failed evaluation.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section results" id="results">
+  <div class="section-head">
+    <h2><span>Quantitative results</span></h2>
+    <p class="lede">Three LLM evaluators independently scored each model on 150 unseen tasks across three worlds (including 30 camera-motion tasks). AuraWorld achieves the highest overall score across every evaluator on both the full test set and the camera subset.</p>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>Table 1 · Full test set</h3>
+      <p>150 unseen cases across Sunlit Kitchen, Cloud Café and Open Plan Living Area.</p>
+    </div>
+    <div class="table-layout">
+      <table class="score-table">
+        <colgroup><col class="method-track"></colgroup>
+        <colgroup><col><col class="appearance-track"><col span="3"></colgroup>
+        <colgroup><col><col class="appearance-track"><col span="3"></colgroup>
+        <colgroup><col><col class="appearance-track"><col span="3"></colgroup>
+        <thead>
+          <tr class="groups">
+            <th rowspan="2" scope="col" class="method-col">Method</th>
+            <th colspan="5" scope="colgroup" class="g1">GPT-5.6 Sol</th>
+            <th colspan="5" scope="colgroup" class="g2">GPT-6.1 Sol</th>
+            <th colspan="5" scope="colgroup" class="g3">Claude Opus 5.5</th>
+          </tr>
+          <tr class="metrics">
+            <th scope="col">Control</th><th scope="col" aria-label="Appearance"><span class="metric-full">Appearance</span><span class="metric-short" aria-hidden="true">Appear.</span></th><th scope="col">Quality</th><th scope="col">Revisit</th><th scope="col" class="overall">Overall</th>
+            <th scope="col">Control</th><th scope="col" aria-label="Appearance"><span class="metric-full">Appearance</span><span class="metric-short" aria-hidden="true">Appear.</span></th><th scope="col">Quality</th><th scope="col">Revisit</th><th scope="col" class="overall">Overall</th>
+            <th scope="col">Control</th><th scope="col" aria-label="Appearance"><span class="metric-full">Appearance</span><span class="metric-short" aria-hidden="true">Appear.</span></th><th scope="col">Quality</th><th scope="col">Revisit</th><th scope="col" class="overall">Overall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th class="method-col" scope="row">Code World Model</th><td>80.88</td><td>85.67</td><td>78.65</td><td>97.92</td><td class="overall">84.80</td><td>79.88</td><td>87.00</td><td>84.48</td><td>97.06</td><td class="overall">85.66</td><td>81.90</td><td>83.17</td><td>75.93</td><td class="best"><strong>91.62</strong></td><td class="overall">82.90</td></tr>
+          <tr><th class="method-col" scope="row">Code Video Model</th><td>71.63</td><td>82.00</td><td class="best"><strong>83.62</strong></td><td>95.08</td><td class="overall">80.79</td><td>66.30</td><td>85.83</td><td class="best"><strong>87.35</strong></td><td>94.54</td><td class="overall">80.06</td><td>78.93</td><td class="best"><strong>85.83</strong></td><td class="best"><strong>78.43</strong></td><td>88.55</td><td class="overall">82.14</td></tr>
+          <tr><th class="method-col" scope="row">EdenLive</th><td>86.43</td><td>87.17</td><td>79.23</td><td>93.17</td><td class="overall">86.48</td><td>87.14</td><td>91.00</td><td>83.58</td><td>87.21</td><td class="overall">87.21</td><td>82.72</td><td>82.00</td><td>74.98</td><td>88.41</td><td class="overall">82.17</td></tr>
+          <tr class="ours"><th class="method-col" scope="row">AuraWorld (ours)</th><td class="best"><strong>93.20</strong></td><td class="best"><strong>90.00</strong></td><td>80.00</td><td class="best"><strong>99.48</strong></td><td class="best overall"><strong>91.18</strong></td><td class="best"><strong>92.32</strong></td><td class="best"><strong>94.33</strong></td><td>84.95</td><td class="best"><strong>97.85</strong></td><td class="best overall"><strong>92.35</strong></td><td class="best"><strong>86.71</strong></td><td>85.17</td><td>77.05</td><td>91.30</td><td class="best overall"><strong>85.39</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Higher scores are better. Overall gives Control a weight of 40% and each other metric a weight of 20%.</p>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <h3>Table 2 · Camera subset</h3>
+      <p>30 camera motion cases with a fixed field of view. All six models follow the same prescribed motion using their native inputs.</p>
+    </div>
+    <div class="table-layout">
+      <table class="score-table">
+        <colgroup><col class="method-track"></colgroup>
+        <colgroup><col><col class="appearance-track"><col span="3"></colgroup>
+        <colgroup><col><col class="appearance-track"><col span="3"></colgroup>
+        <colgroup><col><col class="appearance-track"><col span="3"></colgroup>
+        <thead>
+          <tr class="groups">
+            <th rowspan="2" scope="col" class="method-col">Method</th>
+            <th colspan="5" scope="colgroup" class="g1">GPT-5.6 Sol</th>
+            <th colspan="5" scope="colgroup" class="g2">GPT-6.1 Sol</th>
+            <th colspan="5" scope="colgroup" class="g3">Claude Opus 5.5</th>
+          </tr>
+          <tr class="metrics">
+            <th scope="col">Motion</th><th scope="col" aria-label="Appearance"><span class="metric-full">Appearance</span><span class="metric-short" aria-hidden="true">Appear.</span></th><th scope="col">Quality</th><th scope="col">Revisit</th><th scope="col" class="overall">Overall</th>
+            <th scope="col">Motion</th><th scope="col" aria-label="Appearance"><span class="metric-full">Appearance</span><span class="metric-short" aria-hidden="true">Appear.</span></th><th scope="col">Quality</th><th scope="col">Revisit</th><th scope="col" class="overall">Overall</th>
+            <th scope="col">Motion</th><th scope="col" aria-label="Appearance"><span class="metric-full">Appearance</span><span class="metric-short" aria-hidden="true">Appear.</span></th><th scope="col">Quality</th><th scope="col">Revisit</th><th scope="col" class="overall">Overall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th class="method-col" scope="row">Code World Model</th><td class="best"><strong>98.55</strong></td><td>86.90</td><td>73.45</td><td class="best"><strong>100.00</strong></td><td class="overall">91.49</td><td>99.00</td><td>86.90</td><td>80.83</td><td class="best"><strong>100.00</strong></td><td class="overall">93.15</td><td>85.91</td><td>80.95</td><td>76.79</td><td>95.31</td><td class="overall">84.98</td></tr>
+          <tr><th class="method-col" scope="row">Code Video Model</th><td>91.79</td><td>83.33</td><td class="best"><strong>84.40</strong></td><td class="best"><strong>100.00</strong></td><td class="overall">90.26</td><td>93.81</td><td>85.71</td><td class="best"><strong>86.55</strong></td><td>94.64</td><td class="overall">90.91</td><td>87.79</td><td class="best"><strong>84.52</strong></td><td class="best"><strong>80.36</strong></td><td>95.31</td><td class="overall">87.15</td></tr>
+          <tr><th class="method-col" scope="row">EdenLive</th><td>98.09</td><td>85.71</td><td>75.48</td><td>92.19</td><td class="overall">89.91</td><td>99.37</td><td>83.33</td><td>79.76</td><td>89.06</td><td class="overall">90.18</td><td>90.27</td><td>80.95</td><td>78.10</td><td>90.63</td><td class="overall">86.04</td></tr>
+          <tr><th class="method-col" scope="row">HelixWorld</th><td>93.32</td><td>57.14</td><td>43.33</td><td>56.25</td><td class="overall">68.67</td><td>94.76</td><td>80.95</td><td>57.98</td><td>71.43</td><td class="overall">79.98</td><td>87.19</td><td>64.29</td><td>55.71</td><td>83.93</td><td class="overall">75.66</td></tr>
+          <tr><th class="method-col" scope="row">LingBot-World 2.0</th><td>97.19</td><td>66.67</td><td>74.40</td><td>82.14</td><td class="overall">83.52</td><td>98.49</td><td>80.95</td><td>78.10</td><td>85.71</td><td class="overall">88.35</td><td>90.07</td><td>78.57</td><td>77.02</td><td>88.33</td><td class="overall">84.81</td></tr>
+          <tr class="ours"><th class="method-col" scope="row">AuraWorld (ours)</th><td>98.02</td><td class="best"><strong>94.05</strong></td><td>80.95</td><td class="best"><strong>100.00</strong></td><td class="best overall"><strong>94.21</strong></td><td class="best"><strong>99.38</strong></td><td class="best"><strong>97.62</strong></td><td>80.36</td><td class="best"><strong>100.00</strong></td><td class="best overall"><strong>95.35</strong></td><td class="best"><strong>91.47</strong></td><td>83.33</td><td>78.57</td><td class="best"><strong>96.88</strong></td><td class="best overall"><strong>88.34</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Revisit scores cover observed returns. Missed returns count as control failures. Purple highlights the best value in each column, including ties.</p>
+  </div>
+</section>
+
+<section class="section compare" id="comparison">
+  <div class="section-head">
+    <h2>Qualitative comparison</h2>
+  </div>
+  <div class="experiments" role="tablist" aria-label="Comparison type">
+    <button id="world-tab" role="tab" aria-selected="true" aria-controls="world-models">Code world models<span>Same task and reference image</span></button>
+    <button id="render-tab" role="tab" aria-selected="false" aria-controls="video-baselines" tabindex="-1">Video renderers<span>Same proxy video</span></button>
+  </div>
+  <section id="world-models" role="tabpanel" aria-labelledby="world-tab">
+    <header class="experiment-intro">
+      <div>
+        <h3 class="question">How closely does each code world model follow the task?</h3>
+        <p class="lede">Compare AuraWorld, Code World Model, Code Video Model, and EdenLive on 15 unseen tasks.</p>
+        <details class="inputs"><summary>What does each model receive?</summary><p>All models receive the task and reference image. AuraWorld, Code Video Model, and EdenLive use the RGB proxy shown below. Code World Model uses depth and semantic maps. For camera tasks, we also compare HelixWorld and LingBot-World 2.0 using camera trajectories.</p></details>
+      </div>
+      <figure class="input-preview">
+        <a href="media/results/input-kitchen.webp" target="_blank" rel="noopener"><img id="inputImage" width="640" height="360" alt=""></a>
+        <figcaption>Reference image</figcaption>
+      </figure>
+    </header>
+    <div class="picker">
+      <div class="compare-scenes" id="compareScenes" role="group" aria-label="Comparison world"></div>
+      <div class="compare-cases" id="caseNav" role="group" aria-label="Comparison case"></div>
+    </div>
+  <div class="cmp-controls">
+    <button class="tbtn play" id="cmpPlay" aria-label="Play all videos" disabled><span id="cmpGlyph">▶</span></button>
+    <button class="tbtn" id="cmpRestart" aria-label="Restart" disabled><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3a5 5 0 1 1-4.7 3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 1.5V6h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="cmp-slider">
+      <input type="range" id="cmpRange" min="0" max="0" value="0" step="0.01" aria-label="Comparison timeline" disabled>
+      <span class="time" id="cmpTime">0:00 / 0:00</span>
+    </div>
+    <label class="loop"><input type="checkbox" id="cmpLoop" checked> Loop</label>
+  </div>
+
+  <div class="cmp-scroll" id="cmpScroll" tabindex="0" role="region" aria-label="Side-by-side model videos">
+    <div class="cmp-grid" id="cmpGrid"></div>
+  </div>
+  <p class="playback-status" id="cmpStatus" role="status" hidden></p>
+  </section>
+  <section class="video-baselines" id="video-baselines" role="tabpanel" aria-labelledby="render-tab" hidden>
+    <header class="experiment-intro">
+      <div>
+        <h3 class="question">How closely does each video renderer follow the proxy?</h3>
+        <p class="lede">Compare AuraWorld, MiniMax-H3, and Seedance 2.5 on eight shots of the same living room.</p>
+        <details class="inputs"><summary>What does each model receive?</summary><p>All renderers receive the same proxy and subject references. MiniMax-H3 and Seedance 2.5 also receive the scene image and event instruction. Seedance uses a different guest reference.</p></details>
+      </div>
+      <figure class="input-preview">
+        <a href="media/results/input-living-area.webp" target="_blank" rel="noopener"><img src="media/results/input-living-area.webp" width="640" height="358" alt="Open Plan Living Area"></a>
+        <figcaption>Reference image</figcaption>
+      </figure>
+    </header>
+    <div class="picker">
+      <div class="baseline-cases" role="group" aria-label="Choose a shot"></div>
+    </div>
+  <div class="cmp-controls">
+    <button class="tbtn play" id="baseline-play" aria-label="Play all videos" disabled>▶</button>
+    <button class="tbtn" id="baseline-restart" aria-label="Restart" disabled><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3a5 5 0 1 1-4.7 3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 1.5V6h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="cmp-slider">
+      <input type="range" id="baseline-range" min="0" max="0" value="0" step="0.01" aria-label="Comparison timeline" disabled>
+      <span class="time" id="baseline-time">0:00 / 0:00</span>
+    </div>
+    <label class="loop"><input type="checkbox" id="baseline-loop" checked> Loop</label>
+  </div>
+
+    <div class="baseline-tracks" role="group" aria-label="Four synchronized views"></div>
+    <div class="baseline-evidence">
+      <div class="baseline-moments" role="group" aria-labelledby="baseline-moments-title">
+        <h4 id="baseline-moments-title">Jump to a mismatch</h4>
+        <div class="baseline-cues"></div>
+      </div>
+      <label class="baseline-toggle"><input id="baseline-boxes" type="checkbox" checked> Show red boxes</label>
+    </div>
+    <p class="playback-status" id="baseline-status" role="status" hidden></p>
+  </section>
+  <p class="comparison-takeaway"><strong>AuraWorld closely follows the proxy</strong>, maintaining accurate subject placement, precise motion and timing, and consistent scene states across shots.</p>
+</section>
+</main>
+<footer class="footer"><a href="#top">Back to top ↑</a></footer>
+<script src="assets/data.js"></script>
+<script src="assets/hero.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/compare.js"></script>
+<script src="assets/video-baselines.js"></script>
+<script src="assets/gallery.js"></script>
+</body>
+</html>
