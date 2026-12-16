@@ -1,20 +1,17 @@
 /* Use the AuraWorld video as the shared clock for each comparison. */
 (() => {
   'use strict';
-  const root = document.getElementById('gallery');
-  const nav = root.querySelector('.gallery-categories');
-  const grid = document.getElementById('gallery-cases');
-  const empty = document.getElementById('gallery-empty');
+  const gallery = document.getElementById('gallery-cases');
   const hint = document.getElementById('gallery-hint');
   const playback = document.getElementById('gallery-play');
   const { follow } = window.AuraMedia;
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cards = [];
+  const cards = [];
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const card = cards.find(card => card.element === entry.target);
-      if (card) card.setVisible(entry.isIntersecting);
+      if (card) card.setVisible(entry.isIntersecting && entry.intersectionRatio >= .12);
     }
   }, { threshold: .12 });
 
@@ -74,7 +71,7 @@
 
     const caption = document.createElement('figcaption');
     caption.className = 'gallery-caption';
-    const title = document.createElement('h3');
+    const title = document.createElement('h4');
     title.textContent = entry.title;
     caption.append(title);
     element.append(preview, caption);
@@ -115,22 +112,6 @@
     return { element, updatePlayback, setVisible };
   }
 
-  function select(category) {
-    observer.disconnect();
-    cards.forEach(card => card.setVisible(false));
-    cards = category.cases.map(createCard);
-    grid.replaceChildren(...cards.map(card => card.element));
-    grid.setAttribute('aria-label', category.title + ' results');
-    hint.hidden = playback.hidden = cards.length === 0;
-    empty.hidden = cards.length !== 0;
-    for (const button of nav.children) {
-      const active = button.dataset.category === category.id;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    }
-    cards.forEach(card => observer.observe(card.element));
-  }
-
   function labelPlayback() {
     playback.textContent = playing ? 'Pause videos' : 'Play videos';
   }
@@ -142,17 +123,23 @@
   });
 
   for (const category of window.AURA.gallery) {
-    const button = document.createElement('button');
-    button.className = 'case-chip';
-    button.type = 'button';
-    button.dataset.category = category.id;
-    button.textContent = category.title;
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') !== 'true') select(category);
-    });
-    nav.append(button);
+    const section = document.createElement('section');
+    section.className = 'gallery-group';
+    const heading = document.createElement('h3');
+    heading.id = 'gallery-' + category.id;
+    heading.textContent = category.title;
+    section.setAttribute('aria-labelledby', heading.id);
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+    for (const entry of category.cases) {
+      const card = createCard(entry);
+      cards.push(card);
+      grid.append(card.element);
+    }
+    section.append(heading, grid);
+    gallery.append(section);
   }
 
   labelPlayback();
-  select(window.AURA.gallery[0]);
+  cards.forEach(card => observer.observe(card.element));
 })();
