@@ -1,6 +1,7 @@
 /* Annotation coordinates are measured on 288 × 162 previews of the 16:9 source clips. */
 (() => {
   'use strict';
+  const holdMilliseconds = 2500;
   const lastFrame = 191 / 24;
   const cases = [
     {
@@ -216,7 +217,6 @@
   function tick(now) {
     if (!playing) return;
     if (holding) {
-      if (tiles.every(({ video }) => !video.seeking)) holding.until ??= now + holdMilliseconds;
       if (!boxesToggle.checked || now >= holding.until) {
         holding = null;
         startProxy();
@@ -231,7 +231,7 @@
     const cue = selected.cues[nextCue];
     if (boxesToggle.checked && cue && time >= cue.time) {
       nextCue++;
-      holding = { cue, until: undefined };
+      holding = { cue, until: now + holdMilliseconds };
       tiles.forEach(({ video }) => video.pause());
       showFrame(cue.time);
       frame = requestAnimationFrame(tick);
@@ -249,17 +249,25 @@
     frame = requestAnimationFrame(tick);
   }
 
-  function play() {
+  function play(jumpCue) {
     if (!duration || playing) return;
     document.dispatchEvent(new Event('pause-demo'));
     document.dispatchEvent(new Event('pause-comparison'));
     const proxy = tiles[0].video;
-    if (proxy.currentTime >= duration - .03) seek(0);
+    if (!jumpCue && proxy.currentTime >= duration - .03) seek(0);
     playing = true;
     $('status').hidden = true;
     playButton.innerHTML = pauseIcon;
     playButton.setAttribute('aria-label', 'Pause all four videos');
-    startProxy();
+    if (jumpCue && boxesToggle.checked) {
+      nextCue = selected.cues.indexOf(jumpCue) + 1;
+      holding = { cue: jumpCue, until: performance.now() + holdMilliseconds };
+      showFrame(jumpCue.time);
+      frame = requestAnimationFrame(tick);
+    } else {
+      if (jumpCue) seek(jumpCue.time);
+      startProxy();
+    }
   }
 
   async function startProxy() {
@@ -338,7 +346,7 @@
       button.disabled = true;
       button.addEventListener('click', () => {
         pause();
-        seek(cue.time);
+        play(cue);
       });
       return button;
     }));
